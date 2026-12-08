@@ -30,9 +30,12 @@ def create_app(conn=None) -> FastAPI:
 
     def page(request: Request, bucket: str):
         counts = {b: len(db.list_articles(conn, b)) for b in ("feed", "filtered")}
+        groups: dict[tuple, list] = {}  # (edition, section) in email order, newest edition first
+        for a in db.list_articles(conn, bucket):
+            groups.setdefault((a["edition"], a["section"]), []).append(a)
         return templates.TemplateResponse(
             request, "index.html",
-            {"bucket": bucket, "articles": db.list_articles(conn, bucket), "counts": counts},
+            {"bucket": bucket, "groups": [(e, s, arts) for (e, s), arts in groups.items()], "counts": counts},
         )
 
     @app.get("/")
