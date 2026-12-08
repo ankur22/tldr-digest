@@ -25,6 +25,8 @@
   button:hover { border-color:var(--accent); color:var(--fg); }
   button.on.up { color:var(--up); border-color:var(--up); } button.on.down { color:var(--down); border-color:var(--down); }
   .why { margin-left:auto; color:var(--muted); font-size:.78rem; }
+  .section { display:flex; justify-content:space-between; align-items:baseline; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:28px 0 10px; }
+  .section span { font-weight:400; letter-spacing:0; }
   .empty { color:var(--muted); text-align:center; padding:48px 0; }
 </style>
 </head>
@@ -34,11 +36,14 @@
     <a href="/" class="{{ 'on' if bucket == 'feed' }}">Feed ({{ counts.feed }})</a>
     <a href="/filtered" class="{{ 'on' if bucket == 'filtered' }}">Filtered out ({{ counts.filtered }})</a>
   </nav>
+  {% for edition, section, articles in groups %}
+  <section class="group">
+  <h3 class="section">{{ section or 'Other' }}<span>{{ edition or '' }}</span></h3>
   {% for a in articles %}
   <article class="card" data-id="{{ a.id }}" data-bucket="{{ bucket }}">
     <h2><a href="/go/{{ a.id }}" target="_blank" rel="noopener">{{ a.title }}</a></h2>
     <div class="meta">
-      {% if a.sponsored %}<strong>Sponsored</strong> · {% endif %}{% if a.section %}{{ a.section }} · {% endif %}{% if a.read_minutes %}{{ a.read_minutes }} min · {% endif %}{{ a.edition or '' }}{% if a.sightings > 1 %} · in {{ a.sightings }} editions{% endif %}
+      {% if a.sponsored %}<strong>Sponsored</strong> · {% endif %}{% if a.read_minutes %}{{ a.read_minutes }} min · {% endif %}{{ a.edition or '' }}{% if a.sightings > 1 %} · in {{ a.sightings }} editions{% endif %}
     </div>
     {% if a.summary %}<p class="summary">{{ a.summary }}</p>{% endif %}
     <div class="actions">
@@ -47,6 +52,8 @@
       {% if a.reason and a.reason != 'cold-start' %}<span class="why">{{ a.reason }}{% if a.p is not none %} · p={{ '%.2f' % a.p }}{% endif %}</span>{% endif %}
     </div>
   </article>
+  {% endfor %}
+  </section>
   {% else %}
   <p class="empty">Nothing here yet.</p>
   {% endfor %}
@@ -62,7 +69,12 @@ document.addEventListener('click', async (e) => {
     body: JSON.stringify({ article_id: Number(card.dataset.id), vote }) });
   if (!res.ok) return;
   const { bucket } = await res.json();
-  if (bucket !== card.dataset.bucket) { card.remove(); return; }
+  if (bucket !== card.dataset.bucket) {
+    const group = card.closest('.group');
+    card.remove();
+    if (group && !group.querySelector('.card')) group.remove();
+    return;
+  }
   card.querySelectorAll('button[data-vote]').forEach(b => b.classList.toggle('on', b.dataset.vote === vote));
 });
 </script>

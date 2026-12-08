@@ -68,7 +68,7 @@ def get_article(conn, article_id: int) -> dict | None:
 
 
 def list_articles(conn, bucket: str) -> list[dict]:
-    rows = conn.execute(_SELECT + " ORDER BY a.edition DESC, a.id DESC").fetchall()
+    rows = conn.execute(_SELECT + " ORDER BY a.edition DESC, a.id ASC").fetchall()
     return [d for d in map(_decorate, rows) if d["bucket"] == bucket]
 
 

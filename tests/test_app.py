@@ -58,3 +58,15 @@ def test_sponsored_articles_show_in_filtered_tab_with_label(client, conn):
     assert "good article 1" not in client.get("/").text
     page = client.get("/filtered").text
     assert "good article 1" in page and "Sponsored" in page
+
+
+def test_articles_are_grouped_under_email_section_headings_in_email_order(client, conn):
+    ids = [add_article(conn, i) for i in (1, 2, 3)]
+    for aid, section in zip(ids, ["Big Tech & Startups", "Big Tech & Startups", "Quick Links"]):
+        conn.execute("UPDATE articles SET section=?, edition='2026-12-08' WHERE id=?", (section, aid))
+    conn.commit()
+    html = client.get("/").text
+    assert html.count("Big Tech &amp; Startups") == 1
+    order = [html.index(s) for s in
+             ["Big Tech &amp; Startups", "good article 1", "good article 2", "Quick Links", "good article 3"]]
+    assert order == sorted(order)
