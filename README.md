@@ -16,3 +16,5 @@ Daily TL;DR emails → deduplicated articles → local web app with 👍/👎 �
 
 **Dev:** `uv run pytest`. First `ingest`/`rescore` downloads the `BAAI/bge-small-en-v1.5` embedding model (~130 MB) once.
 Data lives in `data/tldr.sqlite` (git-ignored, like `inbox/`).
+
+**Start at login (macOS):** `scripts/install-launchd.sh` installs a LaunchAgent that serves the app on 127.0.0.1:8765 and restarts it if it exits; `--uninstall` removes it. Logs go to `data/server.log`.

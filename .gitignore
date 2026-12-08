@@ -11,6 +11,8 @@
 !tests/**
 !scheduled/
 !scheduled/**
+!scripts/
+!scripts/**
 # Never commit runtime data, raw emails, caches or secrets
 inbox/*
 data/*
