@@ -111,3 +111,9 @@ def test_unknown_or_malformed_day_is_404(client, conn):
 
 def test_empty_database_renders(client):
     assert client.get("/").status_code == 200
+
+
+def test_favicon_is_served_and_linked(client):
+    r = client.get("/favicon.svg")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("image/svg+xml")
+    assert '<link rel="icon" type="image/svg+xml" href="/favicon.svg">' in client.get("/").text
