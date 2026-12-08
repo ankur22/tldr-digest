@@ -58,3 +58,27 @@ def test_unwraps_tracking_url_to_target():
 
 def test_unwrap_leaves_non_tracking_urls_alone():
     assert unwrap_tracking_url("https://example.com/a") == "https://example.com/a"
+
+
+WRAPPED = """*TLDR 2026-12-08*
+*Some long editorial title that wraps (9 minute
+read)*
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fa.example.com%2Fx/1/0100000000000000-00000000-0000-0000-0000-000000000000-000000/AAAA=452>
+
+Body one.
+*A long sponsored title that wraps onto a second line
+(Sponsor)*
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fads.example.com%2Fy/1/0100000000000000-00000000-0000-0000-0000-000000000000-000000/BBBB=452>
+
+Buy things.
+"""
+
+
+def test_read_time_wrapped_across_lines_is_parsed():
+    (item,) = parse_email(WRAPPED)
+    assert item.title == "Some long editorial title that wraps"
+    assert item.read_minutes == 9
+
+
+def test_sponsor_tag_wrapped_across_lines_is_dropped():
+    assert [i.title for i in parse_email(WRAPPED)] == ["Some long editorial title that wraps"]

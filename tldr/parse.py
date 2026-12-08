@@ -9,7 +9,7 @@ ITEM_RE = re.compile(r"^\*(?P<title>[^*\n][^*]*?)\((?P<tag>[^()*]*)\)\*\s*\n<(?P
 SECTION_RE = re.compile(r"^\*([^*\n()]+)\*$", re.M)
 EDITION_RE = re.compile(r"^\*TLDR (\d{4}-\d{2}-\d{2})\*$", re.M)
 TRACKING_RE = re.compile(r"^https?://tracking\.tldrnewsletter\.com/CL0/(.+?)/\d+/[0-9a-f]+(?:-[0-9a-f]+)+/")
-MINUTES_RE = re.compile(r"(\d+)\s*minute read", re.I)
+MINUTES_RE = re.compile(r"(\d+)\s*minute\s+read", re.I)
 FOOTER_MARKERS = ("Love TLDR?", "Thanks for reading", "Want to advertise")
 
 
