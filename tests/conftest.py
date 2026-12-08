@@ -23,10 +23,10 @@ def embedder():
     return FakeEmbedder()
 
 
-def add_article(conn, n, kind="good", first_seen="2026-12-01T00:00:00+00:00"):
+def add_article(conn, n, kind="good", first_seen="2026-12-01T00:00:00+00:00", edition="2026-12-08"):
     cur = conn.execute(
-        "INSERT INTO articles(canonical_url,url,title,summary,first_seen) VALUES(?,?,?,?,?)",
-        (f"https://x.test/{kind}{n}", f"https://x.test/{kind}{n}", f"{kind} article {n}", "", first_seen),
+        "INSERT INTO articles(canonical_url,url,title,summary,first_seen,edition) VALUES(?,?,?,?,?,?)",
+        (f"https://x.test/{kind}{n}", f"https://x.test/{kind}{n}", f"{kind} article {n}", "", first_seen, edition),
     )
     conn.commit()
     return cur.lastrowid

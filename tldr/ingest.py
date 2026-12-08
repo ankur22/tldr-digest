@@ -33,13 +33,14 @@ def ingest_text(conn, message_id: str, text: str, resolver=resolve_redirects, no
     recent = [(r["id"], r["title"]) for r in conn.execute("SELECT id, title FROM articles WHERE first_seen>=?", (since,))]
     for item in parse_email(text):
         cu = canonical_url(resolver(item.url))
+        edition = item.edition or now.date().isoformat()
         row = conn.execute("SELECT id FROM articles WHERE canonical_url=?", (cu,)).fetchone()
         article_id = row["id"] if row else next((i for i, t in recent if is_same_title(t, item.title)), None)
         if article_id is None:
             cur = conn.execute(
                 "INSERT INTO articles(canonical_url,url,title,summary,read_minutes,section,edition,first_seen,sponsored)"
                 " VALUES(?,?,?,?,?,?,?,?,?)",
-                (cu, cu, item.title, item.summary, item.read_minutes, item.section, item.edition, now.isoformat(), int(item.sponsored)),
+                (cu, cu, item.title, item.summary, item.read_minutes, item.section, edition, now.isoformat(), int(item.sponsored)),
             )
             article_id = cur.lastrowid
             recent.append((article_id, item.title))
@@ -47,7 +48,7 @@ def ingest_text(conn, message_id: str, text: str, resolver=resolve_redirects, no
         else:
             stats["duplicates"] += 1
         conn.execute("INSERT OR IGNORE INTO sightings(article_id,message_id,edition) VALUES(?,?,?)",
-                     (article_id, message_id, item.edition))
+                     (article_id, message_id, edition))
     conn.execute("INSERT INTO emails(message_id,ingested_at) VALUES(?,?)", (message_id, now.isoformat()))
     conn.commit()
     return stats

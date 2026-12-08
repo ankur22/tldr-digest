@@ -67,9 +67,16 @@ def get_article(conn, article_id: int) -> dict | None:
     return _decorate(row) if row else None
 
 
-def list_articles(conn, bucket: str) -> list[dict]:
+def list_editions(conn) -> list[str]:
+    """Edition dates that have articles, newest first."""
+    return [r[0] for r in conn.execute(
+        "SELECT DISTINCT edition FROM articles WHERE edition IS NOT NULL ORDER BY edition DESC")]
+
+
+def list_articles(conn, bucket: str, edition: str | None = None) -> list[dict]:
     rows = conn.execute(_SELECT + " ORDER BY a.edition DESC, a.id ASC").fetchall()
-    return [d for d in map(_decorate, rows) if d["bucket"] == bucket]
+    return [d for d in map(_decorate, rows)
+            if d["bucket"] == bucket and (edition is None or d["edition"] == edition)]
 
 
 def record_event(conn, article_id: int, kind: str, ts: str | None = None) -> None:
