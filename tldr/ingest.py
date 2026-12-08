@@ -37,9 +37,9 @@ def ingest_text(conn, message_id: str, text: str, resolver=resolve_redirects, no
         article_id = row["id"] if row else next((i for i, t in recent if is_same_title(t, item.title)), None)
         if article_id is None:
             cur = conn.execute(
-                "INSERT INTO articles(canonical_url,url,title,summary,read_minutes,section,edition,first_seen)"
-                " VALUES(?,?,?,?,?,?,?,?)",
-                (cu, cu, item.title, item.summary, item.read_minutes, item.section, item.edition, now.isoformat()),
+                "INSERT INTO articles(canonical_url,url,title,summary,read_minutes,section,edition,first_seen,sponsored)"
+                " VALUES(?,?,?,?,?,?,?,?,?)",
+                (cu, cu, item.title, item.summary, item.read_minutes, item.section, item.edition, now.isoformat(), int(item.sponsored)),
             )
             article_id = cur.lastrowid
             recent.append((article_id, item.title))

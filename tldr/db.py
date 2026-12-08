@@ -9,7 +9,8 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS articles(
   id INTEGER PRIMARY KEY, canonical_url TEXT UNIQUE NOT NULL, url TEXT NOT NULL,
   title TEXT NOT NULL, summary TEXT NOT NULL DEFAULT '', read_minutes INTEGER,
-  section TEXT, edition TEXT, first_seen TEXT NOT NULL, embedding BLOB);
+  section TEXT, edition TEXT, first_seen TEXT NOT NULL, embedding BLOB,
+  sponsored INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS emails(message_id TEXT PRIMARY KEY, ingested_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS sightings(
   article_id INTEGER NOT NULL, message_id TEXT NOT NULL, edition TEXT,
@@ -25,7 +26,7 @@ CREATE INDEX IF NOT EXISTS scores_article ON scores(article_id);
 """
 
 _SELECT = """
-SELECT a.id, a.url, a.title, a.summary, a.read_minutes, a.section, a.edition, a.first_seen,
+SELECT a.id, a.url, a.title, a.summary, a.read_minutes, a.section, a.edition, a.first_seen, a.sponsored,
        s.p, s.reason,
        (SELECT type FROM events e WHERE e.article_id=a.id AND e.type IN ('up','down','clear')
          ORDER BY e.id DESC LIMIT 1) AS last_vote,
@@ -45,6 +46,10 @@ def connect(path=DEFAULT_PATH) -> sqlite3.Connection:
     conn = sqlite3.connect(str(path), check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(articles)")}
+    if "sponsored" not in cols:  # migrate databases created before sponsored handling
+        conn.execute("ALTER TABLE articles ADD COLUMN sponsored INTEGER NOT NULL DEFAULT 0")
+        conn.commit()
     return conn
 
 

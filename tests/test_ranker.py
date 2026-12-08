@@ -95,3 +95,41 @@ def test_cleared_vote_removes_signal(conn):
     vote(conn, a, "clear")
     ids, _, _ = ranker.training_set(conn, NOW)
     assert ids == []
+
+
+def add_sponsored(conn, n):
+    a = add_article(conn, n, "bad")
+    conn.execute("UPDATE articles SET sponsored=1 WHERE id=?", (a,))
+    conn.commit()
+    return a
+
+
+def test_sponsored_is_always_filtered_even_in_cold_start(conn, embedder):
+    s = add_sponsored(conn, 1)
+    ranker.rescore(conn, embedder, NOW)
+    row = db.get_article(conn, s)
+    assert row["bucket"] == "filtered" and row["reason"] == "sponsored"
+
+
+def test_sponsored_is_never_an_exploration_pick(conn, embedder):
+    seed_votes(conn)
+    ids = [add_sponsored(conn, 100 + i) for i in range(40)]
+    ranker.rescore(conn, embedder, NOW)
+    assert {db.get_article(conn, i)["reason"] for i in ids} == {"sponsored"}
+
+
+def test_sponsored_votes_do_not_train_the_model_or_open_the_gate(conn, embedder):
+    for i in range(60):
+        vote(conn, add_sponsored(conn, i), "down")
+    ids, _, _ = ranker.training_set(conn, NOW)
+    assert ids == []
+    new = add_article(conn, 999, "bad")
+    ranker.rescore(conn, embedder, NOW)
+    assert db.get_article(conn, new)["reason"] == "cold-start"
+
+
+def test_upvoting_a_sponsored_article_overrides_the_filter(conn, embedder):
+    s = add_sponsored(conn, 1)
+    ranker.rescore(conn, embedder, NOW)
+    vote(conn, s, "up")
+    assert db.get_article(conn, s)["bucket"] == "feed"

@@ -21,6 +21,7 @@ class Item:
     read_minutes: int | None
     section: str | None
     edition: str | None
+    sponsored: bool = False
 
 
 def unwrap_tracking_url(url: str) -> str:
@@ -51,8 +52,7 @@ def parse_email(text: str) -> list[Item]:
     items: list[Item] = []
     for i, m in enumerate(matches):
         tag = m.group("tag").strip()
-        if "sponsor" in tag.lower():
-            continue
+        sponsored = "sponsor" in tag.lower()
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
         minutes_m = MINUTES_RE.search(tag)
         section = None
@@ -67,6 +67,7 @@ def parse_email(text: str) -> list[Item]:
                 read_minutes=int(minutes_m.group(1)) if minutes_m else None,
                 section=section,
                 edition=edition,
+                sponsored=sponsored,
             )
         )
     return items

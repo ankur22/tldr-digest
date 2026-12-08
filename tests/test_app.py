@@ -47,3 +47,14 @@ def test_click_redirects_and_records_event(client, conn):
 def test_rejects_foreign_host_header(conn):
     c = TestClient(app_module.create_app(conn), base_url="http://evil.example.com")
     assert c.get("/").status_code == 400
+
+
+def test_sponsored_articles_show_in_filtered_tab_with_label(client, conn):
+    a = add_article(conn, 1)
+    conn.execute("UPDATE articles SET sponsored=1 WHERE id=?", (a,))
+    conn.execute("INSERT INTO scores(article_id,p,bucket,reason,n_votes,scored_at) VALUES(?,?,?,?,?,?)",
+                 (a, None, "filtered", "sponsored", 0, "2026-12-08"))
+    conn.commit()
+    assert "good article 1" not in client.get("/").text
+    page = client.get("/filtered").text
+    assert "good article 1" in page and "Sponsored" in page

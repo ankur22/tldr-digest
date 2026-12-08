@@ -38,7 +38,10 @@ def _decay(ts: str, now: datetime) -> float:
 def training_set(conn, now: datetime):
     """Return (article_ids, labels, weights). Latest up/down wins; clicks are weak positives."""
     state = {}
-    for r in conn.execute("SELECT article_id, type, ts FROM events ORDER BY id"):
+    for r in conn.execute(
+        "SELECT article_id, type, ts FROM events"
+        " WHERE article_id NOT IN (SELECT id FROM articles WHERE sponsored=1) ORDER BY id"
+    ):
         s = state.setdefault(r["article_id"], {"vote": None, "click": None})
         if r["type"] == "click":
             s["click"] = r["ts"]
@@ -57,6 +60,7 @@ def training_set(conn, now: datetime):
 def _vote_counts(conn) -> tuple[int, int]:
     rows = conn.execute(
         """SELECT type, COUNT(*) FROM events e WHERE type IN ('up','down')
+           AND article_id NOT IN (SELECT id FROM articles WHERE sponsored=1)
            AND id=(SELECT MAX(id) FROM events WHERE article_id=e.article_id AND type IN ('up','down','clear'))
            GROUP BY type"""
     ).fetchall()
@@ -91,14 +95,16 @@ def rescore(conn, embedder, now: datetime | None = None, only_new: bool = True) 
         model = LogisticRegression(C=1.0, class_weight="balanced", max_iter=1000)
         model.fit(np.stack([emb[i] for i in ids]), y, sample_weight=w)
 
-    q = "SELECT id, embedding FROM articles"
+    q = "SELECT id, embedding, sponsored FROM articles"
     if only_new:
         q += " WHERE id NOT IN (SELECT article_id FROM scores)"
     targets = conn.execute(q).fetchall()
     scored_at = now.isoformat()
     counts = {"feed": 0, "filtered": 0}
     for r in targets:
-        if model is None:
+        if r["sponsored"]:  # a fixed rule, not learned: sponsors always go to Filtered out
+            p, bucket, reason = None, "filtered", "sponsored"
+        elif model is None:
             p, bucket, reason = None, "feed", "cold-start"
         else:
             p = float(model.predict_proba(_vec(r["embedding"]).reshape(1, -1))[0, 1])

@@ -11,17 +11,17 @@ def count(conn):
 
 
 def test_ingest_stores_articles_once_per_message(conn):
-    assert ingest.ingest_text(conn, "m1", FIXTURE, identity)["new"] == 6
-    assert count(conn) == 6
+    assert ingest.ingest_text(conn, "m1", FIXTURE, identity)["new"] == 8
+    assert count(conn) == 8
     assert ingest.ingest_text(conn, "m1", FIXTURE, identity)["skipped_email"] is True
-    assert count(conn) == 6
+    assert count(conn) == 8
 
 
 def test_same_story_in_second_edition_is_deduped_by_url(conn):
     ingest.ingest_text(conn, "m1", FIXTURE, identity)
     stats = ingest.ingest_text(conn, "m2", FIXTURE.replace("2026-12-08", "2026-12-09"), identity)
-    assert stats["new"] == 0 and stats["duplicates"] == 6
-    assert conn.execute("SELECT COUNT(*) FROM sightings").fetchone()[0] == 12
+    assert stats["new"] == 0 and stats["duplicates"] == 8
+    assert conn.execute("SELECT COUNT(*) FROM sightings").fetchone()[0] == 16
 
 
 def test_same_story_different_url_is_deduped_by_title(conn):

@@ -9,11 +9,15 @@ def items():
     return parse_email(FIXTURE.read_text())
 
 
-def test_drops_sponsors_and_extracts_all_real_articles():
-    titles = [i.title for i in items()]
-    assert len(titles) == 6
-    assert not any("Sponsor" in t for t in titles)
-    assert "Tesla, SpaceX Call Off Merger Talks" in titles
+def test_flags_sponsors_and_extracts_all_items():
+    parsed = items()
+    assert len(parsed) == 8
+    sponsored = {i.title for i in parsed if i.sponsored}
+    assert sponsored == {
+        "AI models can't explain themselves. Neither can logs.",
+        "Granola Voice Typing, now on Android",
+    }
+    assert "Tesla, SpaceX Call Off Merger Talks" in [i.title for i in parsed if not i.sponsored]
 
 
 def test_wrapped_titles_are_joined():
@@ -75,10 +79,11 @@ Buy things.
 
 
 def test_read_time_wrapped_across_lines_is_parsed():
-    (item,) = parse_email(WRAPPED)
+    item = parse_email(WRAPPED)[0]
     assert item.title == "Some long editorial title that wraps"
-    assert item.read_minutes == 9
+    assert item.read_minutes == 9 and not item.sponsored
 
 
-def test_sponsor_tag_wrapped_across_lines_is_dropped():
-    assert [i.title for i in parse_email(WRAPPED)] == ["Some long editorial title that wraps"]
+def test_sponsor_tag_wrapped_across_lines_is_flagged():
+    assert [(i.title, i.sponsored) for i in parse_email(WRAPPED)][1] == (
+        "A long sponsored title that wraps onto a second line", True)
