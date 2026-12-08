@@ -1,0 +1,72 @@
+---------- Forwarded message ---------
+From: TLDR <dan@tldrnewsletter.com>
+Date: Tue, 8 Dec 2026 at 11:32
+Subject: Nvidia's secret China deal 🤝, Blue Origin hits $140B 🚀
+To: <someone@example.com>
+
+Sign Up
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Ftldr.tech%2Fsignup%3Futm_source=tldr/1/0100000000000000-00000000-0000-0000-0000-000000000000-000000/AAAA=452>
+|Advertise
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fadvertise.tldr.tech%2F%3Futm_source=tldr/1/0100000000000000-00000000-0000-0000-0000-000000000000-000000/BBBB=452>
+TLDR
+
+*TLDR 2026-12-08*
+*AI models can't explain themselves. Neither can logs. (Sponsor)*
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.seekr.com%2Fresource%2Fexplainability%2F%3Futm_source=email/2/0100000000000000-00000000-0000-0000-0000-000000000000-000000/CCCC=452>
+
+Observability tells you what an AI system did, but not what drove the
+outcome. So how do you close the loop on explainability?
+
+Download the whitepaper: *Explainability You Can Defend*
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.seekr.com%2Fresource%2Fexplainability%2F%3Futm_source=email/1/0100000000000000-00000000-0000-0000-0000-000000000000-000000/DDDD=452>
+📱
+*Big Tech & Startups*
+*Tesla, SpaceX Call Off Merger Talks (1 minute read)*
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.wsj.com%2Flivecoverage%2Ftesla-spacex-call-off-merger-talks-ZLBQIjMhclrcAMynQJPV%3Futm_source=tldrnewsletter/1/0100000000000000-00000000-0000-0000-0000-000000000000-000000/EEEE=452>
+
+Tesla and SpaceX were unable to reach an agreement on a merger. Committees
+at both companies were unable to reach agreement on terms, including
+valuation, and have ended discussions.
+*Inside Nvidia's "secret agreement" with Beijing, hidden from the US until
+last week (11 minute read)*
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.cbsnews.com%2Fnews%2Fnvidia-secret-agreement-china-jensen-huang%2F%3Futm_source=tldrnewsletter/1/0100000000000000-00000000-0000-0000-0000-000000000000-000000/FFFF=452>
+
+Nvidia made an agreement with the Chinese government in 2020 that helped
+state-controlled companies circumvent US export controls.
+🚀
+*Science & Futuristic Technology*
+*Alphabet's Wing Drone-Delivery Service Expands Partnership With DoorDash
+(2 minute read)*
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.wsj.com%2Fbusiness%2Fwing-doordash%3Fst=RdGhxA%26reflink=desktopwebshare_permalink%26utm_source=tldrnewsletter/1/0100000000000000-00000000-0000-0000-0000-000000000000-000000/GGGG=452>
+
+Wing has expanded its partnership with DoorDash and will start transporting
+items within several cities next year.
+💻
+*Programming, Design & Data Science*
+*The State of Agentic Engineering (11 minute read)*
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Flinks.tldrnewsletter.com%2F2YS35K/1/0100000000000000-00000000-0000-0000-0000-000000000000-000000/HHHH=452>
+
+This post shares some of the best practices from engineers who make great
+products.
+⚡
+*Quick Links*
+*Granola Voice Typing, now on Android (Sponsor)*
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.granola.ai%2F%3Futm_source=affiliate/1/0100000000000000-00000000-0000-0000-0000-000000000000-000000/IIII=452>
+
+Voice Typing in Granola now works on Android too. Try Voice Typing.
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.granola.ai%2F%3Futm_source=affiliate/2/0100000000000000-00000000-0000-0000-0000-000000000000-000000/JJJJ=452>
+*What if your SVG could take arguments? (9 minute read)*
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fpatrickbrosset.com%2Farticles%2F2026-12-07-what-if-your-svg-could-take-arguments%2F%3Futm_source=tldrnewsletter/1/0100000000000000-00000000-0000-0000-0000-000000000000-000000/KKKK=452>
+
+SVG can be styled by using CSS, up to a point.
+*Local AI Is Going to Be the Daily Driver (12 minute read)*
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Ferichartford.com%2Flocal-ai-is-going-to-be-the-daily-driver%3Futm_source=tldrnewsletter/1/0100000000000000-00000000-0000-0000-0000-000000000000-000000/LLLL=452>
+
+Your daily driver doesn't need to be a frontier model.
+
+Love TLDR? Tell your friends and get rewards!
+https://refer.tldr.tech/xxxx/
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Frefer.tldr.tech%2Fxxxx%2F/1/0100000000000000-00000000-0000-0000-0000-000000000000-000000/MMMM=452>
+
+Thanks for reading,
+Dan Ni

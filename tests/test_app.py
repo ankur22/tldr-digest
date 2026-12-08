@@ -1,0 +1,49 @@
+import pytest
+from fastapi.testclient import TestClient
+
+from conftest import add_article
+from tldr import app as app_module, db
+
+
+@pytest.fixture
+def client(conn):
+    return TestClient(app_module.create_app(conn), base_url="http://127.0.0.1:8765")
+
+
+def test_feed_lists_articles_and_filtered_tab_is_separate(client, conn):
+    a = add_article(conn, 1)
+    conn.execute("INSERT INTO scores(article_id,p,bucket,reason,n_votes,scored_at) VALUES(?,?,?,?,?,?)",
+                 (a, 0.01, "filtered", "low-score", 99, "2026-12-08"))
+    b = add_article(conn, 2)
+    conn.commit()
+    assert "good article 2" in client.get("/").text
+    assert "good article 1" not in client.get("/").text
+    assert "good article 1" in client.get("/filtered").text
+
+
+def test_vote_moves_article_between_tabs(client, conn):
+    a = add_article(conn, 1)
+    assert client.post("/api/vote", json={"article_id": a, "vote": "down"}).status_code == 200
+    assert "good article 1" in client.get("/filtered").text
+    client.post("/api/vote", json={"article_id": a, "vote": "up"})
+    assert "good article 1" in client.get("/").text
+    client.post("/api/vote", json={"article_id": a, "vote": "clear"})
+    assert db.get_article(conn, a)["vote"] is None
+
+
+def test_invalid_vote_rejected(client, conn):
+    a = add_article(conn, 1)
+    assert client.post("/api/vote", json={"article_id": a, "vote": "click"}).status_code == 422
+    assert client.post("/api/vote", json={"article_id": 9999, "vote": "up"}).status_code == 404
+
+
+def test_click_redirects_and_records_event(client, conn):
+    a = add_article(conn, 1)
+    r = client.get(f"/go/{a}", follow_redirects=False)
+    assert r.status_code == 307 and r.headers["location"] == "https://x.test/good1"
+    assert conn.execute("SELECT type FROM events WHERE article_id=?", (a,)).fetchone()[0] == "click"
+
+
+def test_rejects_foreign_host_header(conn):
+    c = TestClient(app_module.create_app(conn), base_url="http://evil.example.com")
+    assert c.get("/").status_code == 400

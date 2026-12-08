@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TL;DR Digest</title>
+<style>
+  :root { --bg:#fafaf8; --card:#fff; --fg:#1c1c1a; --muted:#6b6b66; --line:#e4e4de; --accent:#2f6fed; --up:#1f8a4c; --down:#c0392b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161615; --card:#1f1f1d; --fg:#ececE8; --muted:#9a9a93; --line:#33332f; --accent:#6c9bff; --up:#4cc27f; --down:#ef7b6e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  nav { display:flex; gap:20px; border-bottom:1px solid var(--line); margin-bottom:20px; }
+  nav a { padding:10px 0; color:var(--muted); text-decoration:none; border-bottom:2px solid transparent; }
+  nav a.on { color:var(--fg); border-color:var(--accent); font-weight:600; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:12px; }
+  .card h2 { font-size:1.05rem; margin:0 0 4px; line-height:1.35; }
+  .card h2 a { color:var(--fg); text-decoration:none; } .card h2 a:hover { color:var(--accent); }
+  .meta { color:var(--muted); font-size:.82rem; margin-bottom:6px; }
+  .summary { margin:0 0 10px; color:var(--fg); font-size:.95rem; }
+  .actions { display:flex; gap:8px; align-items:center; }
+  button { font:inherit; background:none; border:1px solid var(--line); color:var(--muted); border-radius:8px; padding:4px 12px; cursor:pointer; }
+  button:hover { border-color:var(--accent); color:var(--fg); }
+  button.on.up { color:var(--up); border-color:var(--up); } button.on.down { color:var(--down); border-color:var(--down); }
+  .why { margin-left:auto; color:var(--muted); font-size:.78rem; }
+  .empty { color:var(--muted); text-align:center; padding:48px 0; }
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="/" class="{{ 'on' if bucket == 'feed' }}">Feed ({{ counts.feed }})</a>
+    <a href="/filtered" class="{{ 'on' if bucket == 'filtered' }}">Filtered out ({{ counts.filtered }})</a>
+  </nav>
+  {% for a in articles %}
+  <article class="card" data-id="{{ a.id }}" data-bucket="{{ bucket }}">
+    <h2><a href="/go/{{ a.id }}" target="_blank" rel="noopener">{{ a.title }}</a></h2>
+    <div class="meta">
+      {% if a.section %}{{ a.section }} · {% endif %}{% if a.read_minutes %}{{ a.read_minutes }} min · {% endif %}{{ a.edition or '' }}{% if a.sightings > 1 %} · in {{ a.sightings }} editions{% endif %}
+    </div>
+    {% if a.summary %}<p class="summary">{{ a.summary }}</p>{% endif %}
+    <div class="actions">
+      <button class="up {{ 'on' if a.vote == 'up' }}" data-vote="up" title="Interested">👍</button>
+      <button class="down {{ 'on' if a.vote == 'down' }}" data-vote="down" title="Not interested">👎</button>
+      {% if a.reason and a.reason != 'cold-start' %}<span class="why">{{ a.reason }}{% if a.p is not none %} · p={{ '%.2f' % a.p }}{% endif %}</span>{% endif %}
+    </div>
+  </article>
+  {% else %}
+  <p class="empty">Nothing here yet.</p>
+  {% endfor %}
+</main>
+<script>
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-vote]');
+  if (!btn) return;
+  const card = btn.closest('.card');
+  const active = btn.classList.contains('on');
+  const vote = active ? 'clear' : btn.dataset.vote;
+  const res = await fetch('/api/vote', { method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ article_id: Number(card.dataset.id), vote }) });
+  if (!res.ok) return;
+  const { bucket } = await res.json();
+  if (bucket !== card.dataset.bucket) { card.remove(); return; }
+  card.querySelectorAll('button[data-vote]').forEach(b => b.classList.toggle('on', b.dataset.vote === vote));
+});
+</script>
+</body>
+</html>

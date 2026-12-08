@@ -1,0 +1,22 @@
+# Allowlist: ignore everything, then unignore intended project files.
+*
+!.gitignore
+!README.md
+!pyproject.toml
+!uv.lock
+!.python-version
+!tldr/
+!tldr/**
+!tests/
+!tests/**
+!scheduled/
+!scheduled/**
+# Never commit runtime data, raw emails, caches or secrets
+inbox/*
+data/*
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
