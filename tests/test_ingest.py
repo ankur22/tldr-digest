@@ -36,3 +36,11 @@ def test_resolver_is_applied_before_canonicalising(conn):
     ingest.ingest_text(conn, "m1", FIXTURE, resolved)
     row = conn.execute("SELECT canonical_url FROM articles WHERE title LIKE 'The State of Agentic%'").fetchone()
     assert row[0] == "https://real.example.com/a"
+
+
+def test_email_without_edition_line_falls_back_to_ingest_date(conn):
+    from datetime import datetime, timezone
+    text = FIXTURE.replace("*TLDR 2026-12-08*", "*TLDR*")
+    ingest.ingest_text(conn, "m1", text, identity, now=datetime(2026, 12, 10, tzinfo=timezone.utc))
+    editions = {r[0] for r in conn.execute("SELECT edition FROM articles")}
+    assert editions == {"2026-12-10"}

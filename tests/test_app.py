@@ -70,3 +70,44 @@ def test_articles_are_grouped_under_email_section_headings_in_email_order(client
     order = [html.index(s) for s in
              ["Big Tech &amp; Startups", "good article 1", "good article 2", "Quick Links", "good article 3"]]
     assert order == sorted(order)
+
+
+def two_days(conn):
+    old = add_article(conn, 1, edition="2026-12-08")
+    new = add_article(conn, 2, edition="2026-12-09")
+    return old, new
+
+
+def test_home_shows_only_the_latest_day(client, conn):
+    two_days(conn)
+    html = client.get("/").text
+    assert "good article 2" in html and "good article 1" not in html
+    assert "Wednesday 9 December 2026" in html
+
+
+def test_day_page_shows_that_day_and_links_to_neighbours(client, conn):
+    two_days(conn)
+    older = client.get("/day/2026-12-08").text
+    assert "good article 1" in older and "good article 2" not in older
+    assert 'href="/day/2026-12-09"' in older and 'href="/day/2026-12-07"' not in older
+    newest = client.get("/day/2026-12-09").text
+    assert 'href="/day/2026-12-08"' in newest  # previous day
+
+
+def test_filtered_tab_is_per_day(client, conn):
+    old, new = two_days(conn)
+    client.post("/api/vote", json={"article_id": old, "vote": "down"})
+    client.post("/api/vote", json={"article_id": new, "vote": "down"})
+    assert "good article 1" in client.get("/day/2026-12-08/filtered").text
+    assert "good article 2" not in client.get("/day/2026-12-08/filtered").text
+    assert "good article 2" in client.get("/filtered").text  # latest day
+
+
+def test_unknown_or_malformed_day_is_404(client, conn):
+    two_days(conn)
+    assert client.get("/day/2026-01-01").status_code == 404
+    assert client.get("/day/not-a-date").status_code == 404
+
+
+def test_empty_database_renders(client):
+    assert client.get("/").status_code == 200
