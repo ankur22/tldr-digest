@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
@@ -64,6 +64,10 @@ def create_app(conn=None) -> FastAPI:
     @app.get("/day/{edition}/filtered")
     def day_filtered(request: Request, edition: str):
         return page(request, "filtered", edition)
+
+    @app.get("/favicon.svg", include_in_schema=False)
+    def favicon():
+        return FileResponse(Path(__file__).parent / "static" / "favicon.svg", media_type="image/svg+xml")
 
     @app.post("/api/vote")
     def vote(v: Vote):
