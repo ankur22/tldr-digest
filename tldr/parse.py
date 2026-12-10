@@ -7,7 +7,7 @@ from urllib.parse import unquote
 # *Title, possibly wrapped over lines (5 minute read)*\n<https://...>
 ITEM_RE = re.compile(r"^\*(?P<title>[^*\n][^*]*?)\((?P<tag>[^()*]*)\)\*\s*\n<(?P<url>https?://[^>\s]+)>", re.M)
 SECTION_RE = re.compile(r"^\*([^*\n()]+)\*$", re.M)
-EDITION_RE = re.compile(r"^\*TLDR (\d{4}-\d{2}-\d{2})\*$", re.M)
+EDITION_RE = re.compile(r"^\*TLDR(?: [A-Za-z]+)* (\d{4}-\d{2}-\d{2})\*$", re.M)  # e.g. "TLDR 2026-12-08", "TLDR AI 2026-12-10"
 TRACKING_RE = re.compile(r"^https?://tracking\.tldrnewsletter\.com/CL0/(.+?)/\d+/[0-9a-f]+(?:-[0-9a-f]+)+/")
 MINUTES_RE = re.compile(r"(\d+)\s*minute\s+read", re.I)
 FOOTER_MARKERS = ("Love TLDR?", "Thanks for reading", "Want to advertise")

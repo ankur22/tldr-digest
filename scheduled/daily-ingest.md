@@ -6,9 +6,9 @@ Template for the scheduled task prompt. Replace the placeholders before use:
 -->
 You are running the daily TL;DR ingest for the project at <PROJECT_DIR>.
 
-1. Search Gmail with the search_threads tool for TL;DR newsletters from the last 3 days:
-   `(from:dan@tldrnewsletter.com OR from:<FORWARDING_SENDER>) newer_than:3d`
-   Keep only messages whose body contains "TLDR" and a line like `*TLDR YYYY-MM-DD*`.
+1. Search Gmail with the search_threads tool for TL;DR newsletters (the TLDR and TLDR AI editions) from the last 3 days:
+   `(from:tldrnewsletter.com OR from:<FORWARDING_SENDER>) newer_than:3d`
+   Keep only messages whose body contains "TLDR" followed by a date (a line like `*TLDR YYYY-MM-DD*` or `*TLDR AI YYYY-MM-DD*`).
 2. For each message, call get_message and write its `plaintextBody` verbatim, with no edits or summarising, to
    `<PROJECT_DIR>/inbox/<message id>.txt`.
    Skip a message if `inbox/done/<message id>.txt` already exists.

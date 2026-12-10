@@ -87,3 +87,18 @@ def test_read_time_wrapped_across_lines_is_parsed():
 def test_sponsor_tag_wrapped_across_lines_is_flagged():
     assert [(i.title, i.sponsored) for i in parse_email(WRAPPED)][1] == (
         "A long sponsored title that wraps onto a second line", True)
+
+
+AI_EMAIL = """*TLDR AI 2026-12-10*
+*Headlines & Launches*
+*Some model launch (3 minute read)*
+<https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fa.example.com%2Fx/1/0100000000000000-00000000-0000-0000-0000-000000000000-000000/AAAA=452>
+
+Summary here.
+"""
+
+
+def test_ai_edition_line_is_parsed_and_not_mistaken_for_a_section():
+    (item,) = parse_email(AI_EMAIL)
+    assert item.edition == "2026-12-10"
+    assert item.section == "Headlines & Launches"
