@@ -17,6 +17,9 @@ def cmd_ingest(args) -> None:
     for f in files:
         stats = ingest.ingest_text(conn, f.stem, f.read_text())
         print(f"{f.name}: {stats}")
+        if not stats["parsed"]:
+            print(f"WARNING: {f.name} yielded 0 articles (new email layout?); left in {inbox} to retry")
+            continue
         done.mkdir(exist_ok=True)
         shutil.move(str(f), done / f.name)
     if files:

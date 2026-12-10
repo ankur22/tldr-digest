@@ -44,3 +44,10 @@ def test_email_without_edition_line_falls_back_to_ingest_date(conn):
     ingest.ingest_text(conn, "m1", text, identity, now=datetime(2026, 12, 10, tzinfo=timezone.utc))
     editions = {r[0] for r in conn.execute("SELECT edition FROM articles")}
     assert editions == {"2026-12-10"}
+
+
+def test_email_that_yields_no_articles_is_not_recorded_so_it_can_be_retried(conn):
+    stats = ingest.ingest_text(conn, "m9", "nothing parseable here", identity)
+    assert stats["parsed"] == 0 and stats["new"] == 0
+    assert conn.execute("SELECT COUNT(*) FROM emails").fetchone()[0] == 0
+    assert ingest.ingest_text(conn, "m9", FIXTURE, identity)["new"] == 8  # fixed parser, same id

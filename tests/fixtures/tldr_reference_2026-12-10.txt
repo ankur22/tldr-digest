@@ -1,0 +1,72 @@
+Preview text for the newsletter that is cut off mid
+sentence and
+and
+
+ Sign Up [1] |Advertise [2]|View Online [3]
+
+	TLDR
+
+	TOGETHER WITH [Acme] [4]
+
+TLDR 2026-12-10
+
+ ACME MAKES WIDGETS FASTER THAN EVER BEFORE (SPONSOR) [4]
+
+ Acme's report shows how widgets get faster than ever.
+Get the report [5]
+
+📱
+
+BIG TECH & STARTUPS
+
+ NVIDIA CUTS ITS CEO'S PAY TO $1 AND DISCLOSES NEW LEGAL CHALLENGES (8
+MINUTE READ) [6]
+
+ The chief executive agreed to a new salary of $1 a year, with no cash
+incentives. Nvidia also disclosed new legal challenges.
+
+ OPENAI SHIPS AN UPDATE TO ITS AGENT SDK (3 MINUTE READ) [7]
+
+ OpenAI released a new version of its SDK. It adds tracing and handoffs
+and a new GPU option.
+
+🚀
+
+SCIENCE & FUTURISTIC TECHNOLOGY
+
+ A NEW MODEL OF THE BRAIN (12 MINUTE READ) [8]
+
+ Researchers trained a model on 113,000 hours of recordings.
+
+ See the demo [9].
+
+💻
+
+PROGRAMMING, DESIGN & DATA SCIENCE
+
+ REWARD HACKING EXPLAINED (SPONSOR) [10]
+
+ A sponsor writes about reward hacking.
+
+ WHY RUST IS EATING THE WORLD (GITHUB REPO) [11]
+
+ A repository about Rust.
+
+Love TLDR? Tell your friends and get rewards!
+Share your referral link below with friends to get free TLDR swag!
+[12]
+
+Links:
+------
+[1] https://tldr.tech/signup?utm_source=tldr
+[2] https://advertise.tldr.tech/?utm_source=tldr
+[3] https://a.tldrnewsletter.com/web-version?ep=1
+[4] https://acme.example.com/report?utm_source=tldr&utm_medium=paid_email
+[5] https://acme.example.com/report?utm_source=tldr&utm_medium=paid_email
+[6] https://www.wsj.com/tech/nvidia-pay?utm_source=tldrnewsletter
+[7] https://openai.example.com/blog/agent-sdk?utm_source=tldrnewsletter
+[8] https://aidemos.example.com/universal-brain/blog/?utm_source=tldrnewsletter
+[9] https://aidemos.example.com/demo
+[10] https://hubs.example.com/Q04HsdTg0
+[11] https://github.com/example/rust-thing
+[12] https://refer.tldr.tech/xxxx/
