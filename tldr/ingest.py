@@ -25,13 +25,17 @@ def resolve_redirects(url: str) -> str:
 
 def ingest_text(conn, message_id: str, text: str, resolver=resolve_redirects, now: datetime | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
-    stats = {"new": 0, "duplicates": 0, "skipped_email": False}
+    stats = {"parsed": 0, "new": 0, "duplicates": 0, "skipped_email": False}
     if conn.execute("SELECT 1 FROM emails WHERE message_id=?", (message_id,)).fetchone():
         stats["skipped_email"] = True
         return stats
     since = (now - TITLE_DEDUPE_WINDOW).isoformat()
     recent = [(r["id"], r["title"]) for r in conn.execute("SELECT id, title FROM articles WHERE first_seen>=?", (since,))]
-    for item in parse_email(text):
+    items = parse_email(text)
+    stats["parsed"] = len(items)
+    if not items:  # unknown layout: leave no trace so it is retried once the parser is fixed
+        return stats
+    for item in items:
         cu = canonical_url(resolver(item.url))
         edition = item.edition or now.date().isoformat()
         row = conn.execute("SELECT id FROM articles WHERE canonical_url=?", (cu,)).fetchone()
